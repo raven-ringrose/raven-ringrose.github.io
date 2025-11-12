@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Raven Ringrose | Data Analytics Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfolio of Raven Ringrose, data analyst specializing in SQL, BigQuery, R, and storytelling with data." />
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-alt: #161b22;
+      --card: #111827;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #9ca3af;
+      --accent: #38bdf8; /* cyan */
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --danger: #f97373;
+      --radius: 10px;
+      --shadow-soft: 0 18px 40px rgba(0,0,0,0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 60%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    /* NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom,
+        rgba(2,6,23,0.9),
+        rgba(2,6,23,0.65),
+        transparent
+      );
+      border-bottom: 1px solid rgba(75,85,99,0.4);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      background: radial-gradient(circle at 30% 0, #22c55e 0, #0f172a 60%);
+      box-shadow: 0 0 12px rgba(34,197,94,0.6);
+    }
+
+    nav a {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-left: 1.25rem;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.3rem;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--accent), #22c55e);
+      transition: width 0.2s ease-out;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 2.5rem;
+      margin-top: 2.75rem;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.15rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15,23,42,0.8);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .hero-tag span {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34,197,94,0.9);
+    }
+
+    h1 {
+      margin: 0.75rem 0 0.4rem;
+      font-size: clamp(2.1rem, 2.8vw + 1.4rem, 2.9rem);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 34rem;
+    }
+
+    .hero-subtitle strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.4rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out,
+        background 0.12s ease-out, border-color 0.12s ease-out;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(120deg, var(--accent), #22c55e);
+      color: #020617;
+      font-weight: 600;
+      box-shadow: 0 12px 25px rgba(56, 189, 248, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(56, 189, 248, 0.5);
+    }
+
+    .btn-ghost {
+      border-color: var(--border);
+      background: rgba(15,23,42,0.8);
+      color: var(--muted);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(15,23,42,1);
+    }
+
+    .hero-meta {
+      margin-top: 1.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .hero-meta strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .hero-right {
+      background: radial-gradient(circle at top, var(--accent-soft) 0, #020617 50%);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      padding: 1.4rem 1.4rem 1.1rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-right h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .hero-right p {
+      margin: 0 0 0.8rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-right ul {
+      margin: 0.4rem 0 0;
+      padding-left: 1.2rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .pill-row {
+      margin-top: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.74rem;
+    }
+
+    .pill {
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      background: rgba(15,23,42,0.8);
+    }
+
+    /* SECTIONS */
+    section {
+      margin-top: 3rem;
+    }
+
+    section h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.6rem;
+    }
+
+    section p.section-intro {
+      margin-top: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 40rem;
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      margin-top: 1.4rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.3fr);
+      gap: 1.4rem;
+    }
+
+    .card {
+      background: rgba(15,23,42,0.96);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 1.3rem 1.3rem 1.1rem;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-title {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .card-badge {
+      font-size: 0.7rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.7);
+      color: var(--muted);
+    }
+
+    .card p {
+      margin: 0.4rem 0 0.6rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .card ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .card-footer {
+      margin-top: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: flex-start;
+      font-size: 0.8rem;
+    }
+
+    .link-pill {
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(56,189,248,0.5);
+      background: rgba(8,47,73,0.6);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .link-pill span {
+      font-size: 0.78rem;
+    }
+
+    .small-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.3rem;
+    }
+
+    .skills-grid h3 {
+      margin-top: 0;
+      font-size: 0.95rem;
+    }
+
+    .skills-grid ul {
+      margin: 0.3rem 0 0;
+      padding-left: 1.1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* CONTACT / FOOTER */
+    .contact-card {
+      margin-top: 1.3rem;
+      padding: 1.1rem 1.3rem;
+      border-radius: var(--radius);
+      border: 1px dashed rgba(148,163,184,0.8);
+      background: rgba(15,23,42,0.9);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-right {
+        order: -1;
+      }
+      .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav a {
+        margin-left: 0;
+        margin-right: 1rem;
+      }
+      .skills-grid {
+        grid-template-columns: minmax(0,1fr);
+      }
+      .hero {
+        margin-top: 2.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-mark">R</div>
+        <div>
+          <div style="font-size:0.92rem;">Raven Ringrose</div>
+          <div style="font-size:0.75rem; color:var(--muted);">
+            Data Analytics · Storytelling · Systems Thinking
+          </div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- HERO -->
+    <section class="hero" id="about">
+      <div>
+        <div class="hero-tag">
+          <span></span>
+          <div>Actively building my data portfolio</div>
+        </div>
+        <h1>Turning messy realities into clear, honest insights.</h1>
+        <p class="hero-subtitle">
+          I’m Raven Ringrose — a data analyst with a background in healthcare, bodywork,
+          and nervous-system work. I care about <strong>what the numbers mean for real people</strong>:
+          equity, access, and informed decisions instead of vibes and assumptions.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View featured capstone</a>
+          <a class="btn btn-ghost" href="https://github.com/raven-ringrose" target="_blank" rel="noreferrer">
+            GitHub profile
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <div>
+            <strong>Current focus</strong>
+            Google Data Analytics Certificate · SQL &amp; BigQuery · R (tidyverse)
+          </div>
+          <div>
+            <strong>Next step</strong>
+            Remote data analytics role where thoughtful analysis actually shapes decisions.
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-right">
+        <h2>What I bring as an analyst</h2>
+        <p>
+          I’ve spent years listening for the story beneath the symptoms — in bodies,
+          systems, and workplaces. That same skill now drives how I explore data:
+          curious, precise, and grounded in context.
+        </p>
+        <ul>
+          <li>Comfort with complexity and long timelines of change</li>
+          <li>Experience documenting processes, incidents, and systems</li>
+          <li>Commitment to equity-minded, bias-aware analysis</li>
+        </ul>
+        <div class="pill-row">
+          <div class="pill">SQL · BigQuery</div>
+          <div class="pill">R · ggplot2</div>
+          <div class="pill">Looker Studio</div>
+          <div class="pill">Google Sheets</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2>Featured Project — Cyclistic Capstone</h2>
+      <p class="section-intro">
+        A full end-to-end case study from the Google Data Analytics Certificate:
+        data cleaning in BigQuery, validation, visualization, and a stakeholder-ready
+        presentation that answers Cyclistic’s core business question.
+      </p>
+
+      <div class="projects-grid">
+        <article class="card">
+          <div class="card-header">
+            <div class="card-title">
+              🚴‍♀️ Capstone: Cyclistic — Member vs. Casual Rider Usage
+            </div>
+            <div class="card-badge">Case Study · Q1 2025</div>
+          </div>
+          <p>
+            Cyclistic wants more casual riders to become annual members. I analyzed
+            Q1 2025 ride data to understand how usage patterns differ between casual
+            riders and members, and where the strongest conversion opportunities live.
+          </p>
+          <ul>
+            <li>
+              <strong>Data prep:</strong> normalized schemas for 2019 &amp; 2020 tables,
+              stacked them into a unified <code>trips_clean</code> table, calculated
+              ride duration, and filtered out impossible rides.
+            </li>
+            <li>
+              <strong>Validation:</strong> average trip length checks, null/duplicate
+              scans, and distribution sanity checks for ride duration and station usage.
+            </li>
+            <li>
+              <strong>Analysis:</strong> ride volume by day &amp; time, duration by user
+              type, and seasonality across Q1 — all sliced by casual vs. member.
+            </li>
+            <li>
+              <strong>Outcome:</strong> clear recommendations focused on weekend
+              and leisure-heavy casual riders as the best membership pipeline.
+            </li>
+          </ul>
+
+          <div class="card-footer">
+            <a
+              class="link-pill"
+              href="https://github.com/raven-ringrose/Capstone_Cyclistic"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span>🔗 GitHub repo</span>
+            </a>
+            <a
+              class="link-pill"
+              href="https://github.com/raven-ringrose/Capstone_Cyclistic/blob/main/Capstone_Cyclistic_by_Raven_Ringrose.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span>📄 Slide deck (PDF)</span>
+            </a>
+            <span class="small-label">
+              Tools: BigQuery · SQL · Looker Studio · Google Sheets · R (ggplot2)
+            </span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div class="card-title">How I approached this capstone</div>
+          </div>
+          <p>
+            I treated this project like a real stakeholder request, not a homework
+            assignment. That meant:
+          </p>
+          <ul>
+            <li>Starting with clear guiding questions &amp; decision context</li>
+            <li>Making the cleaning &amp; validation steps reproducible in SQL</li>
+            <li>Building visuals that a non-technical stakeholder can read in seconds</li>
+            <li>Ending with trade-off aware recommendations — not “just add a promo”</li>
+          </ul>
+          <p style="margin-top:0.7rem; font-size:0.85rem; color:var(--muted);">
+            I’m now designing additional projects focused on
+            <strong>equity, sustainability, and real-world systems</strong> — areas
+            where good analysis actually changes outcomes.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2>Skills &amp; Tools</h2>
+      <p class="section-intro">
+        I’m building a solid technical toolkit while keeping my grounding in people,
+        systems, and story. Here’s what I’m using most right now:
+      </p>
+
+      <div class="skills-grid">
+        <div class="card">
+          <h3>Data &amp; Querying</h3>
+          <ul>
+            <li>SQL (SELECT/JOIN/CTE, window functions, aggregation)</li>
+            <li>Google BigQuery (data cleaning &amp; transformation)</li>
+            <li>Relational thinking, schema design basics</li>
+            <li>Data validation &amp; quality checks</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Analysis &amp; Visualization</h3>
+          <ul>
+            <li>R (tidyverse, dplyr, ggplot2)</li>
+            <li>Looker Studio dashboards</li>
+            <li>Google Sheets for quick analysis &amp; QA</li>
+            <li>Storytelling with charts (not chart spam)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Human Skills</h3>
+          <ul>
+            <li>Process documentation &amp; incident logging</li>
+            <li>Equity-centered thinking &amp; bias awareness</li>
+            <li>Working with ambiguity &amp; incomplete information</li>
+            <li>Translating between technical &amp; non-technical stakeholders</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Let’s Connect</h2>
+      <p class="section-intro">
+        I’m open to conversations about remote data roles, collaboration, or feedback
+        on my projects. If you’re looking for someone who can hold nuance, document
+        clearly, and care about the humans behind the numbers, I’d love to talk.
+      </p>
+
+      <div class="contact-card">
+        <p>
+          The best way to reach me is through GitHub or by email.
+        </p>
+        <ul>
+          <li>
+            GitHub:&nbsp;
+            <a href="https://github.com/raven-ringrose" target="_blank" rel="noreferrer">
+              @raven-ringrose
+            </a>
+          </li>
+          <li>
+            Email:&nbsp;
+            <span style="color:var(--text);">
+              <!-- replace with your email if/when you’re ready -->
+              (email available on request)
+            </span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Raven Ringrose</div>
+      <div>Built with HTML &amp; CSS · Hosted on GitHub Pages</div>
+    </footer>
+  </main>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
